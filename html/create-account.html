@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapyDiary | Create Account</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/create-account.css">
+
+</head>
+<body>
+    <!-- ============================================================
+            BACKGROUND VIDEOS
+        ================================================================= -->
+    <video class="bg-video" id="bgVideoDesktop" autoplay muted loop playsinline>
+        <source src="../Final-Assets/CapyDiary-landing-page-animation.mp4" type="video/mp4">
+    </video>
+    <video class="bg-video" id="bgVideoMobile" autoplay muted loop playsinline>
+        <source src="../Final-Assets/CapyDiary-landing-page-mobile-bg.mp4" type="video/mp4">
+    </video>
+
+    <!-- ============================================================
+        LOGIN CARD
+         ============================================================ -->
+    <main class="login-wrapper">
+        <section class="login-card" aria-labelledby="createAccountTitle">
+            <header class="login-header">
+                <img src="../Final-Assets/capydiary-logo.png" alt="CapyDiary" class="login-logo">
+                <h1 id="createAccountTitle">Create an account</h1>
+                <p class="subtitle">Tell us a little about yourself before choosing your capy.</p>
+            </header>
+
+
+    <!-- ============================================================
+        CREATE ACCOUNT FORM
+         ============================================================ -->
+            <form id="createAccountForm" novalidate>
+                <div class="form-group">
+                    <label for="newUsername">Username</label>
+                    <input type="text" id="newUsername" maxlength="20" name="username" placeholder="Username (3–20 characters)" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" maxlength="254" name="email" placeholder="Enter your email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="newPassword" maxlength="128" name="password" placeholder="Create a password" autocomplete="new-password" required>
+                        <button type="button" id="toggleNewPassword" class="show-password">Show</button>
+                    </div>
+
+                    <!-- Password strength meter -->
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="password-strength-bar">
+                            <div class="password-strength-fill" id="passwordStrengthFill"></div>
+                        </div>
+                        <p class="password-strength-label" id="passwordStrengthLabel"></p>
+                    </div>
+                </div>
+    <!-- ============================================================
+            TERMS AND CONDITIONS + FAQ LINK + LOGIN LINK
+         ============================================================ -->
+
+                <div class="form-group terms-group">
+                    <label class="terms-label">
+                        <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                        <span class="terms-text">
+                            I agree to the <a href="terms.html" target="_blank">Terms and Conditions</a>.
+                        </span>
+                    </label>
+                </div>
+                
+                <p id="createMessage" class="login-message" aria-live="polite"></p>
+                <button type="submit" class="login-btn">Next</button>
+            </form>
+
+            <p class="signup-text">Already have an account? <a href="login.html">Log in</a></p>
+            <p class="faq-text"><a href="faq.html">Need help? View FAQ</a></p>
+        </section>
+    </main>
+
+    <script src="../js/create-account.js"></script>
+</body>
+</html>

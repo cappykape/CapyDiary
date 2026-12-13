@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wake Capy - CapyDiary</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/wake-capy.css">
+    <link rel="preload" href="/Final-Assets/audio/background-music.mp3" as="audio">
+</head>
+
+<body class="page-wake-capy auth-protected">
+
+
+    <!-- ============================================================
+         TOP-RIGHT LOGO
+         ============================================================ -->
+    <img
+        src="../Final-Assets/capydiary-logo.png"
+        alt="CapyDiary"
+        id="logo"
+    >
+
+
+    <!-- ============================================================
+         DYNAMIC BACKGROUND (decorative)
+         ============================================================ -->
+    <img
+        src="../Final-Assets/bg-morning.png"
+        alt=""
+        class="bg-image"
+        id="bgMorning"
+        aria-hidden="true"
+    >
+
+
+    <!-- ============================================================
+         CHAT WRAPPER
+         ============================================================ -->
+    <div class="chat-wrapper">
+
+        <div class="chat-box">
+
+
+            <!-- ============================================================
+                 CONVERSATION AREA (live region)
+                 ============================================================ -->
+            <div class="chat-messages"
+                id="chatMessages"
+                role="region"
+                aria-label="Chat with Capy"
+                tabindex="0">
+                <!-- Messages will go here -->
+            </div>
+
+
+            <!-- ============================================================
+                 INPUT AREA
+                 ============================================================ -->
+            <div class="chat-input-area">
+
+                <input
+                    type="text"
+                    class="chat-input"
+                    id="chatInput"
+                    maxlength="1000"
+                    placeholder="Type a message..."
+                    aria-label="Type your message to Capy"
+                    autocomplete="off"
+                >
+                <span class="char-count" id="charCount">0/1000</span>
+
+                <button
+                    class="send-btn"
+                    id="sendBtn"
+                    type="button"
+                    aria-label="Send message"
+                    data-no-sound>
+                
+                    <span aria-hidden="true">➤</span>
+                </button>
+
+            </div>
+
+            <!-- ============================================================
+                 END SESSION & WRITE DIARY BUTTON
+                 ============================================================ -->            
+            <button
+                type="button"
+                id="endSessionBtn"
+                class="end-session-btn"
+                aria-label="End current session and write a diary entry"
+            >
+                End Session &amp; Write Diary
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         BACK BUTTON (as accessible button)
+         ============================================================ -->
+    <div class="arrow-buttons">
+
+        <button
+            type="button"
+            class="arrow-btn-wrapper"
+            id="btnLeft"
+            aria-label="Go back to home"
+        >
+            <img
+                src="../Final-Assets/btn-left-arrow.png"
+                alt=""
+                class="arrow-btn"
+            >
+        </button>
+
+    </div>
+
+
+    <!-- ============================================================
+         PAGE-SPECIFIC SCRIPT
+         ============================================================ -->
+
+    <script src="../js/audio.js"></script>
+    <script src="../js/confirm.js"></script>
+    <script src="../js/wake-capy.js"></script>
+    
+
+</body>
+</html>

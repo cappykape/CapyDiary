@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CapyDiary – Choose Your Capybara</title>
+    <link rel="stylesheet" href="../css/capy-selection.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preload" href="/Final-Assets/audio/background-music.mp3" as="audio">
+</head>
+
+<body class="auth-protected">
+
+    <!-- ============================================================
+         BACKGROUND VIDEOS (decorative)
+         ============================================================ -->
+    <video
+        autoplay muted loop playsinline
+        id="bgVideoDesktop"
+        class="bg-video"
+        aria-hidden="true"
+    >
+        <source src="../Final-Assets/CapyDiary-landing-page-animation.mp4" type="video/mp4">
+    </video>
+
+    <video
+        autoplay muted loop playsinline
+        id="bgVideoMobile"
+        class="bg-video"
+        aria-hidden="true"
+    >
+        <source src="../Final-Assets/CapyDiary-landing-page-mobile-bg.mp4" type="video/mp4">
+    </video>
+
+
+    <!-- ============================================================
+         MAIN CONTENT
+         ============================================================ -->
+    <main class="capy-wrapper">
+
+        <div class="capy-card">
+
+            <!-- ============================================================
+                 LOGO + HEADER
+                 ============================================================ -->
+            <img
+                src="../Final-Assets/capydiary-logo.png"
+                alt="CapyDiary"
+                class="capy-logo"
+            >
+
+            <h1 class="title">Choose Your Capybara</h1>
+            <p class="subtitle">Pick a personality for your capybara</p>
+
+
+            <!-- ============================================================
+                 CAROUSEL
+                 ============================================================ -->
+            <div class="carousel-container">
+
+                <!-- Previous -->
+                <button
+                    type="button"
+                    id="prevCapy"
+                    class="arrow-btn"
+                    aria-label="Previous capybara"
+                >
+                    <img src="../Final-Assets/btn-left-arrow.png" alt="">
+                </button>
+
+                <!-- Current capybara display -->
+                <div class="carousel-content" aria-live="polite" aria-atomic="true">
+                    <img
+                        id="capyDisplayImg"
+                        src="../Final-Assets/Capy-Variations/CapyDiva.png"
+                        alt="Diva Capybara"
+                        class="capy-preview"
+                    >
+
+                    <h2 id="capyDisplayName" class="capy-name">
+                        Diva Capybara
+                    </h2>
+                </div>
+
+                <!-- Next -->
+                <button
+                    type="button"
+                    id="nextCapy"
+                    class="arrow-btn"
+                    aria-label="Next capybara"
+                >
+                    <img src="../Final-Assets/btn-right-arrow.png" alt="">
+                </button>
+
+            </div>
+
+
+            <!-- ============================================================
+                 QUOTE BOX
+                 ============================================================ -->
+            <div class="quote-box" aria-live="polite" aria-atomic="true">
+                <p id="capyQuote">
+                    "Ugh, finally. Did you bring my iced latte or just your problems?"
+                </p>
+            </div>
+
+
+            <!-- ============================================================
+                 NICKNAME + BUTTONS
+                 ============================================================ -->
+            <div class="nickname-group">
+                <label for="capyNickname">Nickname</label>
+                <input
+                    type="text"
+                    id="capyNickname"
+                    maxlength="20"
+                    placeholder="Enter nickname"
+                    aria-label="Enter a nickname for your capybara"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button
+                type="button"
+                id="btnConfirm"
+                class="btn primary"
+                aria-label="Confirm selected capybara"
+            >
+                Confirm
+            </button>
+
+            <button
+                type="button"
+                id="btnBack"
+                class="btn secondary"
+                aria-label="Go back to the previous page"
+            >
+                Back
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- ============================================================
+         SCRIPTS
+         ============================================================ -->
+    <script src="../js/audio.js"></script>
+    <script src="../js/confirm.js"></script>
+    <script src="../js/capy-selection.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* ============================================================
+   TERMS AND CONDITIONS PAGE
+   Depends on: login.css (for shared styles)
+   ============================================================ */
+
+.login-card.faq-card {
+    max-width: 750px;
+}
+
+.terms-content {
+    max-height: 45vh;
+    overflow-y: auto;
+    padding: 5px 15px 0;
+    margin-bottom: 20px;
+    background: rgba(247, 247, 255, 0.5);
+    border: 1px solid rgba(101, 65, 35, 0.2);
+    border-radius: 8px;
+}
+
+/* Custom scrollbar to match the theme */
+.terms-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.terms-content::-webkit-scrollbar-track {
+    background: rgba(101, 65, 35, 0.1);
+    border-radius: 4px;
+}
+
+.terms-content::-webkit-scrollbar-thumb {
+    background: rgba(101, 65, 35, 0.4);
+    border-radius: 4px;
+}
+
+.terms-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(101, 65, 35, 0.6);
+}
+
+.terms-content h2 {
+    color: var(--dark-brown);
+
+    margin: 24px 0 10px;
+    font-size: 1.2rem;
+}
+
+.terms-content p,
+.terms-content li {
+    color: var(--very-dark-brown);
+
+    line-height: 1.6;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.terms-content ul {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+/* ============================================================
+   ACCESSIBILITY — VISIBLE FOCUS
+   ============================================================ */
+
+/* Terms scroll region focus ring */
+.terms-content:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: -3px;
+    border-radius: 8px;
+}
+
+/* Close button focus ring */
+.faq-action-link:focus-visible {
+    outline: none;
+    box-shadow: 0 5px 0 var(--yellow),
+                0 0 0 3px #FAF8F0,
+                0 0 0 6px var(--yellow);
+}

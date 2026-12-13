@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapyDiary</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="preload" href="/Final-Assets/audio/background-music.mp3" as="audio">
+</head>
+<body class="auth-protected">
+
+    <!-- ============================================================
+         BACKGROUND VIDEOS 
+         ============================================================ -->
+    <video autoplay muted loop playsinline id="bgVideoDesktop" class="bg-video" aria-hidden="true">
+        <source src="../Final-Assets/CapyDiary-landing-page-animation.mp4" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop playsinline id="bgVideoMobile" class="bg-video" aria-hidden="true">
+        <source src="../Final-Assets/CapyDiary-landing-page-mobile-bg.mp4" type="video/mp4">
+    </video>
+
+    <!-- ============================================================
+         MAIN CONTENT
+         ============================================================ -->
+    <main class="content">
+
+        <!-- TITLE LOGO -->
+        <img src="../Final-Assets/capydiary-logo.png" 
+             alt="CapyDiary" 
+             class="logo">
+
+        <!-- ============================================================
+             MAIN BUTTONS
+             ============================================================ -->
+        <button type="button"
+                class="btn"
+                id="btnDiary"
+                aria-label="Open My Diary"
+                data-hover-src="../Final-Assets/btn-my-diary-hovered.png">
+            <img src="../Final-Assets/btn-my-diary.png" alt="">
+        </button>
+
+        <button type="button"
+                class="btn"
+                id="btnWake"
+                aria-label="Wake Capy — open the chat"
+                data-hover-src="../Final-Assets/btn-wake-capy-hovered.png">
+            <img src="../Final-Assets/btn-wake-capy.png" alt="">
+        </button>
+
+        <!-- ============================================================
+             BOTTOM BUTTONS
+             ============================================================ -->
+        <div class="bottom-buttons">
+
+            <button type="button"
+                    id="btnSettings"
+                    aria-label="Open Settings">
+                <img src="../Final-Assets/btn-settings.png" alt="">
+            </button>
+
+            <button type="button"
+                    id="btnQuestions"
+                    aria-label="View Frequently Asked Questions">
+                <img src="../Final-Assets/btn-question.png" alt="">
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- ============================================================
+         LOGOUT
+         ============================================================ -->
+    <button type="button"
+            class="btn-logout"
+            id="btnLogout"
+            aria-label="Log out of CapyDiary">
+        <img src="../Final-Assets/btn-logout.png" alt="">
+    </button>
+    
+
+    <script src="../js/confirm.js"></script>
+    <script src="../js/audio.js"></script>
+    <script src="../js/app.js"></script>
+
+</body>
+</html>

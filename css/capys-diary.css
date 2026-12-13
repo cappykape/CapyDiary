@@ -1,0 +1,1028 @@
+/* ============================================================
+   Capy's Diary Page
+   ============================================================ */
+
+/* ============================================================
+   AUTH GUARD: hide page until login is verified
+   ============================================================ */
+body.auth-protected {
+    visibility: hidden;
+}
+
+body.auth-protected.auth-ok {
+    visibility: visible;
+}
+
+/* ============================================================
+   FREDOKA FONT IMPORT
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+
+/* ============================================================
+   GLOBAL STYLES FOR CAPY'S DIARY
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ============================================================
+   TOP RIGHT LOGO
+   ============================================================ */
+
+#logo {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+
+    width: 15%;
+    max-width: 180px;
+    min-width: 110px;
+    height: auto;
+
+    z-index: 20;
+}
+
+/* ============================================================
+   BACKGROUND IMAGE
+   note: idea lang hehe baka pwede depende sa time of day
+   ung background!
+   ============================================================ */
+
+.bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    object-fit: cover;
+    z-index: -10;
+}
+
+/* Manage background visibility (Defaulting to Morning) */
+#bgMorning { display: block; }
+#bgAfternoon { display: none; }
+#bgEvening { display: none; }
+
+/* ============================================================
+   DIARY CONTAINER
+   ============================================================ */
+
+.diary-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 85vw;
+    max-width: 1000px;
+}
+
+/* ======== CONTAINER VISIBILITY TOGGLE ======== */
+
+/* Desktop container - visible by default */
+.containerDesktop {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.25));
+}
+
+/* Mobile container - hidden by default */
+.containerMobile {
+    display: none;
+
+    width: 100%;
+    height: auto;
+
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.25));
+}
+
+/* ============================================================
+   CLIPS (FILTERS)
+   ============================================================ */
+
+.clip-wrapper {
+    position: absolute;
+    display: inline-block;
+    z-index: 30;
+}
+
+/* Calendar Clip wrapper position - Desktop */
+#calendarClipWrapper {
+    top: 18%;
+    left: 80%;
+
+    width: clamp(50px, 9%, 90px);
+}
+
+/* ======== CLIPS ======== */
+.clip {
+    position: static;
+
+    width: 120%;
+    height: auto;
+
+    display: block;
+    cursor: pointer;
+
+    transition: transform 0.2s ease-in-out;
+}
+
+.clip-btn:hover .clip,
+.clip-btn:focus-visible .clip {
+    transform: scale(1.05);
+}
+
+/* ======== CUSTOM TOOLTIP BADGE ======== */
+.clip-wrapper::after {
+    content: attr(data-tooltip);
+
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+
+    transform: translateX(-50%) translateY(5px);
+
+    background-color: #3d2b1f;
+    color: #ffffff;
+
+    padding: 6px 10px;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: inherit;
+
+    white-space: nowrap;
+
+    border-radius: 8px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    z-index: 40;
+}
+
+.clip-wrapper:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   LEFT BUTTON (BACK TO MAIN MENU)
+   ============================================================ */
+
+#btnLeft {
+    position: absolute;
+
+    width: clamp(35px, 4vw, 50px);
+
+    left: 30px;
+    top: 5%;
+
+    z-index: 15;
+    cursor: pointer;
+
+    transition: transform 0.15s ease-in-out;
+}
+
+#btnLeft:active {
+    content: url('../Final-Assets/btn-left-arrow-clicked.png');
+    transform: scale(0.88);
+}
+
+/* ============================================================
+   CUSTOM CALENDAR
+   FLATPICKR OVERRIDES
+   ============================================================ */
+
+/* 1. Main Container & Grid */
+.flatpickr-calendar {
+    background: #faf8f0 !important;
+
+    border: 4px solid #5c3d2e !important;
+    border-radius: 12px !important;
+
+    box-shadow: 0 8px 24px rgba(61, 43, 31, 0.2) !important;
+
+    font-family: 'Fredoka', sans-serif !important;
+
+    padding: 0 0 5px 0 !important;
+    font-size: 0.8rem !important;
+    width: 250px !important;
+
+    overflow: visible !important;
+}
+
+/* 2. Top Header */
+.flatpickr-months .flatpickr-month {
+    background: #5c3d2e !important;
+    color: #faf8f0 !important;
+
+    border-radius: 6px 6px 0 0 !important;
+
+    height: 38px !important;
+    padding-top: 5px !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year {
+    font-weight: 500 !important;
+    color: #faf8f0 !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months:hover {
+    background: #5c3d2e !important;
+}
+
+/* 3. Flatpickr Wrappers */
+.flatpickr-innerContainer,
+.flatpickr-rContainer,
+.flatpickr-days {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+
+    display: block !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+/* 4. CSS Grid Layout for Columns */
+.flatpickr-weekdaycontainer,
+.dayContainer {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+
+    padding: 0 4px !important;
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+/* 5. Days of the Week */
+.flatpickr-weekdays {
+    margin: 6px 0 !important;
+}
+
+span.flatpickr-weekday {
+    color: #4a3525 !important;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    text-align: center !important;
+}
+
+/* 6. Dates */
+.flatpickr-day {
+    position: relative !important;
+    overflow: visible !important;
+
+    color: #3d2b1f !important;
+
+    border-radius: 6px !important;
+
+    width: 30px !important;
+    max-width: 30px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+
+    font-size: 0.85rem !important;
+
+    justify-self: center !important;
+    margin: 2px 0 !important;
+}
+
+.flatpickr-day:hover {
+    background: #efe6d5 !important;
+    border-color: #efe6d5 !important;
+}
+
+.flatpickr-day.selected {
+    background: #5c3d2e !important;
+    border-color: #5c3d2e !important;
+    color: #faf8f0 !important;
+    font-weight: 700 !important;
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: rgba(61, 43, 31, 0.4) !important;
+}
+
+/* ============================================================
+   CALENDAR MOOD TRACKER DOTS
+   ============================================================ */
+
+.calendar-mood-dot {
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    transform: translateX(-50%);
+
+    border: 1px solid rgba(61, 43, 31, 0.25);
+
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+
+    pointer-events: none;
+}
+
+/* Keep mood dot visible on selected dates */
+.flatpickr-day.selected .calendar-mood-dot {
+    border-color: rgba(250, 248, 240, 0.8);
+}
+
+/* ============================================================
+   MOOD TRACKER COLORS
+   ============================================================ */
+
+.mood-yellow { background: #f5c542; }
+.mood-blue   { background: #69aee7; }
+.mood-indigo { background: #5866a8; }
+.mood-red    { background: #d95548; }
+.mood-violet { background: #9c63c7; }
+.mood-black  { background: #333333; }
+.mood-gray   { background: #979797; }
+.mood-green  { background: #65a96b; }
+
+/* ============================================================
+   CALENDAR MOOD HOVER INFORMATION
+   ============================================================ */
+
+.flatpickr-day[data-mood-tooltip]::after {
+    content: attr(data-mood-tooltip);
+
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+
+    transform: translateX(-50%) translateY(4px);
+
+    width: 190px;
+    padding: 8px 10px;
+
+    background: #3d2b1f;
+    color: #faf8f0;
+
+    border-radius: 8px;
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22);
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.7rem;
+    line-height: 1.3;
+
+    white-space: normal;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition: opacity 0.15s ease, transform 0.15s ease;
+
+    z-index: 10000;
+}
+
+.flatpickr-day[data-mood-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 7. Navigation Arrows */
+.flatpickr-prev-month svg,
+.flatpickr-next-month svg {
+    fill: #faf8f0 !important;
+}
+
+.flatpickr-prev-month:hover svg,
+.flatpickr-next-month:hover svg {
+    fill: #e8bd6a !important;
+}
+
+.flatpickr-current-month .numInputWrapper span {
+    opacity: 1 !important;
+}
+
+.flatpickr-current-month .numInputWrapper span.arrowUp:after {
+    border-bottom-color: #faf8f0 !important;
+}
+
+.flatpickr-current-month .numInputWrapper span.arrowDown:after {
+    border-top-color: #faf8f0 !important;
+}
+
+.flatpickr-current-month .numInputWrapper span.arrowUp:hover:after {
+    border-bottom-color: #e8bd6a !important;
+}
+
+.flatpickr-current-month .numInputWrapper span.arrowDown:hover:after {
+    border-top-color: #e8bd6a !important;
+}
+
+/* ============================================================
+   MOOD ORB WRAPPER
+   ============================================================ */
+
+.mood-orb-wrapper {
+    position: absolute;
+
+    bottom: 15%;
+    left: 78%;
+
+    z-index: 25;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* The orb itself */
+.mood-orb {
+    width: 60px;
+    height: auto;
+
+    cursor: pointer;
+
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+
+    transition: transform 0.2s ease;
+}
+
+.mood-orb-btn:hover .mood-orb,
+.mood-orb-btn:focus-visible .mood-orb {
+    transform: scale(1.1);
+}
+
+/* The label below the orb */
+.mood-label {
+    font-family: "Indie Flower", cursive;
+
+    font-size: 1rem;
+    font-weight: 400;
+
+    color: #3d2b1f;
+
+    text-align: center;
+
+    white-space: normal;
+    line-height: 1.15;
+    max-width: 110px;
+    word-break: break-word;
+
+    background: rgba(250, 248, 240, 0.85);
+
+    padding: 3px 10px;
+
+    border-radius: 10px;
+    border: 2px solid rgba(139, 111, 92, 0.4);
+
+    pointer-events: none;
+}
+
+/* ============================================================
+   MOOD ORB HOVER INFORMATION
+   ============================================================ */
+
+.mood-tooltip {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+
+    transform: translateX(-50%) translateY(6px);
+
+    width: 230px;
+    padding: 10px 12px;
+
+    background: #3d2b1f;
+    color: #faf8f0;
+
+    border-radius: 10px;
+
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.22);
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.35;
+
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    z-index: 120;
+}
+
+/* Show description when hovering the Mood Orb area */
+.mood-orb-wrapper:hover .mood-tooltip,
+.mood-orb-wrapper:focus-within .mood-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   DIARY CONTENT AREA
+   ============================================================ */
+
+.diary-content {
+    position: absolute;
+    top: 25%;
+    left: 12%;
+
+    width: 76%;
+    height: 48%;
+
+    overflow-y: auto;
+
+    padding: 10px 18px 18px;
+
+    font-family: 'Fredoka', sans-serif;
+    color: #3d2b1f;
+
+    scrollbar-width: thin;
+    scrollbar-color: #8b6f5c transparent;
+}
+
+.diary-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.diary-content::-webkit-scrollbar-thumb {
+    background: #8b6f5c;
+    border-radius: 10px;
+}
+
+/* ============================================================
+   DIARY ENTRY
+   ============================================================ */
+
+.diary-entry {
+    position: relative;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+
+    border-bottom: 2px dashed rgba(139, 111, 92, 0.35);
+
+    animation: entryFade 0.4s ease;
+}
+
+.diary-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* Entry animation */
+@keyframes entryFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Date header */
+.diary-date {
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    color: #956c38;
+
+    letter-spacing: 0.5px;
+    margin-bottom: 30px;
+}
+
+/* Entry text */
+.diary-text {
+    font-family: "Indie Flower", cursive;
+
+    font-weight: 400;
+    font-size: 1.35rem;
+    line-height: 1.4;
+
+    color: #3d2b1f;
+
+    letter-spacing: 0.3px;
+
+    -webkit-text-stroke: 0.7px #3d2b1f;
+}
+
+/* Capy name */
+.diary-capy {
+    display: block;
+    text-align: left;
+
+    font-family: "Indie Flower", cursive;
+
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+
+    color: #8b6f5c;
+
+    letter-spacing: 0.5px;
+
+    margin-top: 4px;
+    padding-right: 12px;
+
+    transform-origin: right center;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+
+.diary-empty {
+    text-align: center;
+    padding: 40px 20px;
+
+    font-family: "Indie Flower", cursive;
+    font-size: 1.3rem;
+
+    color: #8b6f5c;
+    font-style: italic;
+}
+
+
+/* ============================================================
+   HIDDEN DATE PICKER INPUT
+   Visually hidden but keyboard-focusable for flatpickr
+   ============================================================ */
+.sr-only-picker {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    border: 0;
+
+    opacity: 0;  
+}
+
+/* ============================================================
+   DELETE BUTTON (per diary entry)
+   ============================================================ */
+.entry-delete-btn {
+    position: absolute;
+    top: 20px;
+    right: 4px;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    opacity: 0.45;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    z-index: 5;
+}
+
+.entry-delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.entry-delete-btn:active {
+    transform: scale(0.95);
+}
+
+.entry-delete-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+}
+
+.entry-delete-btn:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+    border-radius: 6px;
+    opacity: 1;
+}
+
+
+
+
+/* ============================================================
+   MOBILE RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    /* Diary content */
+    .diary-content {
+        top: 20%;
+        left: 10%;
+
+        width: 80%;
+        height: 52%;
+
+        padding: 8px 12px 12px;
+    }
+
+    .diary-entry {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+    }
+
+    .diary-date {
+        font-size: 0.78rem;
+    }
+
+    .diary-capy {
+        font-size: 0.68rem;
+    }
+
+    .diary-text {
+        font-size: 0.82rem;
+        line-height: 1.45;
+    }
+
+    /* Toggle containers */
+    .containerDesktop {
+        display: none;
+    }
+
+    .containerMobile {
+        display: block;
+    }
+
+    /* Make wrapper fill the screen */
+    .diary-wrapper {
+        width: 92vw;
+        height: auto;
+        max-width: 450px;
+    }
+
+    /* Make mobile container fill wrapper */
+    .containerMobile {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+    }
+
+    /* Calendar clip */
+    #calendarClipWrapper {
+        top: 14%;
+        left: 74%;
+
+        width: 20%;
+        max-width: 70px;
+    }
+
+    /* Mobile Mood Orb */
+    .mood-orb-wrapper {
+        bottom: 13%;
+        left: 65%;
+    }
+
+    .mood-orb {
+        width: 100%;
+        max-width: 35px;
+    }
+
+    .mood-label {
+        font-size: 0.85rem;
+        padding: 2px 8px;
+
+        white-space: normal;
+        text-align: center;
+
+        max-width: 90px;
+        line-height: 1.15;
+    }
+
+    .mood-tooltip {
+        width: 190px;
+        font-size: 0.72rem;
+
+        bottom: calc(100% + 8px);
+    }
+
+    /* Mobile Mood Tracker dots */
+    .calendar-mood-dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    /* Mobile logo */
+    #logo {
+        top: 15px;
+        right: 15px;
+
+        width: 30%;
+        max-width: 130px;
+        min-width: 90px;
+    }
+
+    /* Mobile arrow */
+    #btnLeft {
+        width: 40px;
+
+        left: 15px;
+        top: 3%;
+    }
+
+    @media (max-width: 768px) {
+    .entry-delete-btn {
+        width: 32px;
+        height: 32px;
+        opacity: 0.7;
+    }
+}
+}
+
+
+/* ============================================================
+   ACCESSIBILITY — VISIBLE FOCUS
+   ============================================================ */
+
+/* Diary content region */
+.diary-content:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: -3px;
+    border-radius: 12px;
+}
+
+/* Mood orb button */
+.mood-orb-btn:focus-visible,
+.mood-orb-btn:focus {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    border-radius: 50%;
+}
+
+/* Calendar clip button */
+.clip-btn:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+/* ============================================================
+   LEFT BUTTON (BACK TO MAIN MENU)
+   ============================================================ */
+.arrow-btn-wrapper {
+    position: absolute;
+
+    width: clamp(35px, 4vw, 50px);
+    height: auto;
+
+    left: 30px;
+    top: 5%;
+
+    z-index: 15;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+
+    transition: transform 0.15s ease-in-out;
+}
+
+/* Inner img fills the button */
+.arrow-btn-wrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* Click/active state */
+.arrow-btn-wrapper:active {
+    transform: scale(0.88);
+}
+
+.arrow-btn-wrapper:active img {
+    content: url('../Final-Assets/btn-left-arrow-clicked.png');
+}
+
+/* Focus ring for keyboard users */
+.arrow-btn-wrapper:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+/* ============================================================
+   BUTTON RESETS — image buttons inside
+   ============================================================ */
+
+.mood-orb-btn,
+.clip-btn,
+.arrow-btn-wrapper {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+    line-height: 0;
+}
+
+.mood-orb-btn img,
+.clip-btn img,
+.arrow-btn-wrapper img {
+    display: block;
+    pointer-events: none;
+}
+
+/* ============================================================
+   SCREEN READER ONLY — visually hidden live announcer
+   ============================================================ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ============================================================
+   MOBILE CALENDAR POSITIONING
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    .flatpickr-calendar {
+        top: 53% !important;
+        left: 50% !important;
+
+        transform: translate(-50%, -50%) !important;
+
+        position: fixed !important;
+        z-index: 9999 !important;
+    }
+
+    /* Remove pointer arrow */
+    .flatpickr-calendar::before,
+    .flatpickr-calendar::after {
+        display: none !important;
+    }
+}

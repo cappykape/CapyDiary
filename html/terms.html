@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CapyDiary | Terms and Conditions</title>
+
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/terms.css">
+</head>
+
+<body>
+
+    <!-- ============================================================
+         BACKGROUND VIDEOS (decorative)
+         ============================================================ -->
+    <video
+        class="bg-video"
+        id="bgVideoDesktop"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+    >
+        <source src="../Final-Assets/CapyDiary-landing-page-animation.mp4" type="video/mp4">
+    </video>
+
+    <video
+        class="bg-video"
+        id="bgVideoMobile"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+    >
+        <source src="../Final-Assets/CapyDiary-landing-page-mobile-bg.mp4" type="video/mp4">
+    </video>
+
+
+    <!-- ============================================================
+         MAIN
+         ============================================================ -->
+    <main class="login-wrapper faq-wrapper">
+
+        <section class="login-card faq-card">
+
+
+            <!-- ============================================================
+                 HEADER
+                 ============================================================ -->
+            <header class="login-header faq-header">
+                <img
+                    src="../Final-Assets/capydiary-logo.png"
+                    alt="CapyDiary"
+                    class="login-logo faq-logo"
+                >
+
+                <h1>Terms &amp; Conditions</h1>
+                <p class="subtitle">Last Updated: September 2026</p>
+            </header>
+
+
+            <!-- ============================================================
+                 TERMS CONTENT (scrollable + focusable)
+                 ============================================================ -->
+            <div
+                class="terms-content"
+                id="termsContent"
+                role="region"
+                aria-label="Terms and Conditions content"
+                tabindex="0"
+            >
+
+                <h2>1. Academic Purpose</h2>
+                <p>
+                    CapyDiary is developed as an academic project for MO-IT161
+                    Web Systems and Technology by Group 14. This application
+                    is a prototype and is not intended for commercial use or
+                    production deployment.
+                </p>
+
+
+                <h2>2. Data Privacy and Journal Entries</h2>
+                <p>
+                    We respect your privacy. Because this application simulates
+                    a journaling experience, any textual inputs, chat history,
+                    or personal data entered during the testing phase are
+                    handled strictly for academic demonstration. We do not
+                    sell, distribute, or permanently store user data for
+                    commercial purposes.
+                </p>
+
+
+                <h2>3. User Conduct</h2>
+                <p>While using CapyDiary, users agree to:</p>
+
+                <ul>
+                    <li>
+                        Provide a username or nickname solely for the purpose
+                        of interacting with the application.
+                    </li>
+                    <li>
+                        Understand that the AI chatbot companion is an
+                        automated system providing simulated conversational
+                        responses.
+                    </li>
+                    <li>
+                        Not attempt to exploit, hack, or disrupt the frontend
+                        structure or any underlying academic systems.
+                    </li>
+                </ul>
+
+
+                <h2>4. Disclaimer of Liability</h2>
+                <p>
+                    This software is provided "as is" without warranty of any
+                    kind. The developers (Group 14) are not liable for any
+                    data loss, system errors, or damages resulting from the
+                    use of this academic prototype.
+                </p>
+
+            </div>
+
+
+            <!-- ============================================================
+                 CLOSE BUTTON
+                 ============================================================ -->
+            <div class="faq-actions">
+                <button
+                    type="button"
+                    class="login-btn faq-action-link"
+                    id="btnCloseTerms"
+                    aria-label="Close this window"
+                >
+                    Close Window
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ============================================================
+         INLINE SCRIPT (small, no separate file needed)
+         ============================================================ -->
+    <script>
+        document.getElementById('btnCloseTerms').addEventListener('click', () => {
+            window.close();
+
+            // Fallback: if window.close() didn't work (page wasn't opened via window.open),
+            // take the user back to the previous page
+            setTimeout(() => {
+                if (!window.closed) {
+                    window.history.back();
+                }
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>

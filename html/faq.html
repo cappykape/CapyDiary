@@ -1,0 +1,99 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapyDiary | FAQ</title>
+
+    <script>
+        (function () {
+            const raw = localStorage.getItem('capyDiaryUser');
+            const validUser = raw && raw !== 'undefined' && raw !== 'null' && raw.trim() !== '';
+            if (!validUser) {
+                document.documentElement.dataset.public = 'true';
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/faq.css">
+</head>
+<body>
+
+    <!-- ============================================================
+          BACKGROUND VIDEOS
+         ============================================================ -->
+    <video class="bg-video" id="bgVideoDesktop" autoplay muted loop playsinline aria-hidden="true">
+        <source src="../Final-Assets/CapyDiary-landing-page-animation.mp4" type="video/mp4">
+    </video>
+
+    <video class="bg-video" id="bgVideoMobile" autoplay muted loop playsinline aria-hidden="true">
+        <source src="../Final-Assets/CapyDiary-landing-page-mobile-bg.mp4" type="video/mp4">
+    </video>
+
+    <!-- ============================================================
+         MAIN
+         ============================================================ -->
+    <main id="main-content" class="login-wrapper faq-wrapper">
+
+        <section class="login-card faq-card" aria-labelledby="faqTitle">
+
+            <header class="login-header faq-header">
+                <img src="../Final-Assets/capydiary-logo.png"
+                     alt="CapyDiary"
+                     class="login-logo faq-logo">
+
+                <h1 id="faqTitle">Frequently Asked Questions</h1>
+                <p class="subtitle">Quick answers before you start your CapyDiary journey.</p>
+            </header>
+
+            <!-- ============================================================
+                 FAQ LIST
+                 ============================================================ -->
+            <section class="faq-list" aria-label="Frequently asked questions">
+
+                <details name="faq-accordion">
+                    <summary>What is CapyDiary?</summary>
+                    <p>CapyDiary is a diary and chat-style application where you can write entries and interact with your Capy.</p>
+                </details>
+
+                <details name="faq-accordion">
+                    <summary>How do I open my diary?</summary>
+                    <p>After logging in, select <strong>My Diary</strong> to view and manage your diary entries.</p>
+                </details>
+
+                <details name="faq-accordion">
+                    <summary>How do I talk to Capy?</summary>
+                    <p>After logging in, select <strong>Wake Capy</strong> to open the chat page and interact with your Capy.</p>
+                </details>
+
+                <details name="faq-accordion">
+                    <summary>Are my entries saved?</summary>
+                    <p>The current frontend is a prototype. Permanent account and diary storage will require the backend to be connected.</p>
+                </details>
+
+                <details name="faq-accordion">
+                    <summary>I forgot my password. What should I do?</summary>
+                    <p>Click <strong>Forgot password?</strong> on the login page and enter your registered email. A 6-digit reset code will be generated and printed to the <strong>server console</strong> (demo only — no email is sent). If the email isn't registered, no code appears. In production, the code would be emailed to you.</p>
+                </details>
+
+            </section>
+
+            <!-- ============================================================
+                 BACK BUTTON
+                 ============================================================ -->
+            <div class="faq-actions">
+                <button id="btnBack"
+                        class="faq-secondary-btn"
+                        aria-label="Go back to the previous page">
+                    Back
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/audio.js"></script>
+    <script src="../js/faq.js"></script>
+
+</body>
+</html>

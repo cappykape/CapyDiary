@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapyDiary – User Settings</title>
+    <link rel="stylesheet" href="../css/settings.css">
+    <link rel="preload" href="/Final-Assets/audio/background-music.mp3" as="audio">
+</head>
+
+<body class="auth-protected">
+
+    <!-- BACKGROUND VIDEOS -->
+    <video autoplay muted loop playsinline id="bgVideoDesktop" class="bg-video" aria-hidden="true">
+        <source src="../Final-Assets/CapyDiary-landing-page-animation.mp4" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop playsinline id="bgVideoMobile" class="bg-video" aria-hidden="true">
+        <source src="../Final-Assets/CapyDiary-landing-page-mobile-bg.mp4" type="video/mp4">
+    </video>
+
+
+    <!-- ============================================================
+         SETTINGS WRAPPER
+         ============================================================ -->
+    <main class="settings-wrapper">
+
+        <div class="settings-card">
+
+            <!-- LOGO + TITLE -->
+            <img src="../Final-Assets/capydiary-logo.png" class="settings-logo" alt="CapyDiary">
+
+            <!-- ============================================================
+                 TAB LAYOUT (tabs left, panels right)
+                 ============================================================ -->
+            <div class="settings-layout">
+
+                <!-- ============================================================
+                     TABS
+                     ============================================================ -->
+                <nav class="settings-tabs" role="tablist" aria-label="Settings categories" aria-orientation="vertical">
+
+                    <button
+                        type="button"
+                        class="settings-tab is-active"
+                        id="tab-general"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panel-general"
+                        tabindex="0"
+                    >
+                        General
+                    </button>
+
+                    <button
+                        type="button"
+                        class="settings-tab"
+                        id="tab-capy"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-capy"
+                        tabindex="-1"
+                    >
+                        Capy
+                    </button>
+
+                    <button
+                        type="button"
+                        class="settings-tab"
+                        id="tab-account"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-account"
+                        tabindex="-1"
+                    >
+                        Account
+                    </button>
+
+                </nav>
+
+
+                <!-- ============================================================
+                     PANELS
+                     ============================================================ -->
+                <div class="settings-panels">
+
+                    <!-- ---------- GENERAL ---------- -->
+                    <div
+                        class="settings-panel"
+                        id="panel-general"
+                        role="tabpanel"
+                        aria-labelledby="tab-general"
+                        tabindex="0"
+                    >
+                        <ul class="settings-list">
+                            <li class="setting-item">
+                                <span id="soundEffectsLabel">Sound Effects</span>
+                                <button
+                                    class="toggle-switch"
+                                    type="button"
+                                    id="soundEffectsBtn"
+                                    role="switch"
+                                    aria-checked="false"
+                                    aria-labelledby="soundEffectsLabel"
+                                >
+                                    <span class="toggle-switch-knob" aria-hidden="true"></span>
+                                </button>
+                            </li>
+
+                            <li class="setting-item">
+                                <span id="bgMusicLabel">Background Music</span>
+                                <button
+                                    class="toggle-switch"
+                                    type="button"
+                                    id="bgMusicBtn"
+                                    role="switch"
+                                    aria-checked="false"
+                                    aria-labelledby="bgMusicLabel"
+                                >
+                                    <span class="toggle-switch-knob" aria-hidden="true"></span>
+                                </button>
+                            </li>
+
+                        </ul>
+                    </div>
+
+
+                    <!-- ---------- CAPY ---------- -->
+                    <div
+                        class="settings-panel"
+                        id="panel-capy"
+                        role="tabpanel"
+                        aria-labelledby="tab-capy"
+                        tabindex="0"
+                        hidden
+                    >
+                        <ul class="settings-list">
+
+                            <li class="setting-item">
+                                <span id="capyPersonalityLabel">Capy Personality</span>
+                                <button
+                                    class="setting-btn"
+                                    type="button"
+                                    id="capyPersonalityBtn"
+                                    aria-labelledby="capyPersonalityLabel"
+                                >
+                                    Choose
+                                </button>
+                            </li>
+
+                            <li class="setting-item">
+                                <span id="diaryCompressionLabel">Diary Compression</span>
+                                <button
+                                    class="setting-btn"
+                                    type="button"
+                                    id="diaryCompressionBtn"
+                                    aria-labelledby="diaryCompressionLabel"
+                                >
+                                    Adjust
+                                </button>
+                            </li>
+
+                        </ul>
+                    </div>
+
+
+                    <!-- ---------- ACCOUNT ---------- -->
+                    <div
+                        class="settings-panel"
+                        id="panel-account"
+                        role="tabpanel"
+                        aria-labelledby="tab-account"
+                        tabindex="0"
+                        hidden
+                    >
+                        <ul class="settings-list">
+
+                            <li class="setting-item">
+                                <span id="changeEmailLabel">Change Email</span>
+                                <button
+                                    class="setting-btn account-btn"
+                                    type="button"
+                                    id="changeEmailBtn"
+                                    aria-labelledby="changeEmailLabel"
+                                >
+                                    Change
+                                </button>
+                            </li>
+
+                            <li class="setting-item">
+                                <span id="changePasswordLabel">Change Password</span>
+                                <button
+                                    class="setting-btn account-btn"
+                                    type="button"
+                                    id="changePasswordBtn"
+                                    aria-labelledby="changePasswordLabel"
+                                >
+                                    Change
+                                </button>
+                            </li>
+
+                            <li class="setting-item">
+                                <span id="changeAccountLabel">Log Out</span>
+                                <button
+                                    class="setting-btn account-btn"
+                                    type="button"
+                                    id="changeAccountBtn"
+                                    aria-labelledby="changeAccountLabel"
+                                >
+                                    Log Out
+                                </button>
+                            </li>
+
+                            <li class="setting-item">
+                                <span id="deleteAccountLabel">Delete Account</span>
+                                <button
+                                    class="setting-btn delete-btn"
+                                    type="button"
+                                    id="deleteAccountBtn"
+                                    aria-labelledby="deleteAccountLabel"
+                                >
+                                    Delete
+                            </button>
+                        </li>
+
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BACK BUTTON -->
+            <button id="btnBack" class="back-btn" type="button" aria-label="Go back to the previous page">
+                Back
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="../js/audio.js"></script>
+    <script src="../js/confirm.js"></script>
+    <script src="../js/settings.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* ============================================================
+   FAQ PAGE
+   Depends on: login.css (for shared styles)
+   ============================================================ */
+
+.faq-wrapper {
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+.faq-card {
+    max-width: 650px;
+}
+
+.faq-header {
+    margin-bottom: 22px;
+}
+
+.faq-logo {
+    width: 270px;
+    max-width: 82%;
+}
+
+.faq-header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+.faq-list {
+    display: grid;
+    gap: 11px;
+}
+
+.faq-list details {
+    overflow: hidden;
+    border: 2px solid rgba(101, 65, 35, 0.28);
+    border-radius: 13px;
+    background: rgba(247, 247, 255, 0.88);
+}
+
+.faq-list summary {
+    padding: 13px 15px;
+    color: var(--very-dark-brown);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faq-list details[open] summary {
+    color: var(--dark-green);
+}
+
+.faq-list details p {
+    padding: 0 15px 14px;
+    color: var(--dark-brown);
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+.faq-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.faq-action-link,
+.faq-secondary-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    text-decoration: none;
+}
+
+.faq-secondary-btn {
+    width: 100%;
+    border: 3px solid var(--dark-brown);
+    border-radius: 999px;
+    background: var(--light-brown);
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 5px 0 var(--dark-brown);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.faq-secondary-btn:hover {
+    background: var(--very-light-brown);
+    color: #654123;
+}
+
+.faq-secondary-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--dark-brown);
+}
+
+/* ============================================================
+   VISIBLE FOCUS
+   ============================================================ */
+.faq-list summary:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: -3px;
+    border-radius: 11px;
+}
+
+.faq-list summary:hover {
+    color: #5C3D2E;
+}
+
+.faq-secondary-btn:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   SHORT VIEWPORTS
+   ============================================================ */
+@media (max-height: 780px) {
+    .faq-wrapper { align-items: flex-start; }
+}

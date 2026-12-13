@@ -1,0 +1,245 @@
+/* ============================================================
+   HOME PAGE
+   Depends on: style.css (for shared styles)
+   ============================================================ */
+
+/* ============================================================
+   AUTH GUARD: hide page until login is verified
+   ============================================================ */
+body.auth-protected {
+    visibility: hidden;
+}
+
+body.auth-protected.auth-ok {
+    visibility: visible;
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+.content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 80px;
+}
+
+/* ============================================================
+   LOGO
+   ============================================================ */
+.logo {
+    position: absolute;
+    right: 200px;
+    top: 25%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: auto;
+    display: block;
+}
+
+/* ============================================================
+   IMAGE BUTTON RESET (all image buttons become <button> in HTML)
+   ============================================================ */
+#btnDiary,
+#btnWake,
+#btnSettings,
+#btnQuestions,
+.btn-logout {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+    line-height: 0;
+}
+
+/* Inner img fills the button */
+#btnDiary img,
+#btnWake img,
+#btnSettings img,
+#btnQuestions img,
+.btn-logout img {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+}
+
+/* ============================================================
+   MY DIARY BUTTON
+   ============================================================ */
+#btnDiary {
+    position: absolute;
+    right: 310px;
+    top: 38%;
+    width: 360px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#btnDiary:hover,
+#btnDiary:focus-visible {
+    transform: scale(1.02);
+}
+
+/* ============================================================
+   WAKE CAPY BUTTON
+   ============================================================ */
+#btnWake {
+    position: absolute;
+    right: 310px;
+    top: 49%;
+    width: 360px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#btnWake:hover,
+#btnWake:focus-visible {
+    transform: scale(1.02);
+}
+
+/* ============================================================
+   SETTINGS BUTTON
+   ============================================================ */
+#btnSettings {
+    position: absolute;
+    right: 80px;
+    top: 86.4%;
+    width: 75px;
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+                filter 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+#btnSettings:hover,
+#btnSettings:focus-visible {
+    transform: scale(1.2) rotate(90deg);
+    filter: drop-shadow(0 10px 30px rgba(255, 255, 255, 0.3));
+}
+
+/* ============================================================
+   QUESTIONS BUTTON
+   ============================================================ */
+#btnQuestions {
+    position: absolute;
+    right: 190px;
+    top: 87%;
+    width: 69.5px;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#btnQuestions:hover,
+#btnQuestions:focus-visible {
+    transform: scale(1.08) rotate(-15deg);
+    filter: drop-shadow(0 8px 25px rgba(255, 255, 255, 0.25));
+}
+
+/* ============================================================
+   LOGOUT BUTTON
+   ============================================================ */
+.btn-logout {
+    position: fixed;
+    top: 86.4%;
+    left: 30px;
+    width: 80px;
+    z-index: 100;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-logout:hover,
+.btn-logout:focus-visible {
+    transform: scale(1.05);
+}
+
+.btn-logout:active {
+    transform: scale(0.95);
+}
+
+/* ============================================================
+   VISIBLE FOCUS
+   ============================================================ */
+
+    /* My Diary + Wake Capy: NO outline (hover already shows focus) */
+    #btnDiary:focus-visible,
+    #btnWake:focus-visible {
+        outline: none;
+    }
+
+    /* Settings, Questions, Logout — white ring */
+    #btnSettings:focus-visible,
+    #btnQuestions:focus-visible{
+        outline: 3px solid var(--yellow);
+        outline-offset: 1px;
+        border-radius: 999px;
+    }
+
+    .btn-logout:focus-visible{
+        outline: 3px solid var(--yellow);
+        outline-offset: 1px;
+        border-radius: 8px;
+    }
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 768px) {
+    .content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        padding-top: 120px;
+    }
+
+    .logo {
+        position: static;
+        width: 75%;
+        max-width: 300px;
+        margin-bottom: 30px;
+        transform: none;
+    }
+
+    #btnDiary {
+        position: static;
+        width: 75%;
+        max-width: 280px;
+        margin-bottom: 20px;
+    }
+
+    #btnWake {
+        position: static;
+        width: 75%;
+        max-width: 280px;
+    }
+
+    #btnSettings {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 50px;
+        z-index: 10;
+    }
+
+    #btnQuestions {
+        position: fixed;
+        top: 25px;
+        right: 85px;
+        width: 38px;
+        z-index: 10;
+    }
+
+    .btn-logout {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        bottom: auto;
+        width: 45px;
+        z-index: 100;
+    }
+}

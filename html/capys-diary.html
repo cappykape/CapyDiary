@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Capy's Diary - CapyDiary</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/capys-diary.css">
+    <link rel="preload" href="/Final-Assets/audio/background-music.mp3" as="audio">
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    >
+
+    <!-- Indie Flower font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body class="auth-protected">
+
+    <!-- ============================================================
+         TOP-RIGHT LOGO
+         ============================================================ -->
+    <img
+        src="../Final-Assets/capydiary-logo.png"
+        alt="CapyDiary"
+        id="logo"
+    >
+
+
+    <!-- ============================================================
+         DYNAMIC BACKGROUND PICTURES (decorative)
+         ============================================================ -->
+    <img
+        src="../Final-Assets/bg-morning.png"
+        alt=""
+        class="bg-image"
+        id="bgMorning"
+        aria-hidden="true"
+    >
+
+    <img
+        src="../Final-Assets/bg-afternoon.png"
+        alt=""
+        class="bg-image"
+        id="bgAfternoon"
+        aria-hidden="true"
+    >
+
+    <img
+        src="../Final-Assets/bg-evening.png"
+        alt=""
+        class="bg-image"
+        id="bgEvening"
+        aria-hidden="true"
+    >
+
+
+    <!-- ============================================================
+         DIARY
+         ============================================================ -->
+    <div class="diary-wrapper">
+
+        <!-- DESKTOP CONTAINER (decorative frame) -->
+        <img
+            src="../Final-Assets/container-capys-diary-desktop.png"
+            alt=""
+            class="containerDesktop"
+            id="containerDesktop"
+            aria-hidden="true"
+        >
+
+        <!-- MOBILE CONTAINER (decorative frame) -->
+        <img
+            src="../Final-Assets/container-capys-diary-mobile.png"
+            alt=""
+            class="containerMobile"
+            id="containerMobile"
+            aria-hidden="true"
+        >
+
+
+        <!-- ============================================================
+             MOOD ORB (as accessible button)
+             ============================================================ -->
+        <div class="mood-orb-wrapper">
+
+            <button
+                type="button"
+                class="mood-orb-btn"
+                id="currentMoodOrb"
+                aria-label="Today's mood: Bittersweet Stew"
+                aria-describedby="moodTooltip"
+            >
+                <img
+                    src="../Final-Assets/orbs/orb-green.png"
+                    alt=""
+                    class="mood-orb"
+                >
+            </button>
+
+            <span class="mood-label" id="moodLabel">
+                Bittersweet Stew
+            </span>
+
+            <!-- DYNAMIC MOOD DESCRIPTION -->
+            <div
+                class="mood-tooltip"
+                id="moodTooltip"
+                role="tooltip"
+            >
+                A mix of good and bad moments, balanced updates,
+                or a typical average day.
+            </div>
+
+        </div>
+
+
+        <!-- ============================================================
+             DIARY CONTENT AREA (focusable + live region)
+             ============================================================ -->
+        <div
+            class="diary-content"
+            id="diaryContent"
+            role="region"
+            aria-label="Diary entries"
+            tabindex="0"
+            aria-live="polite"
+            aria-atomic="false"
+        >
+            <!-- Entries injected by JavaScript -->
+        </div>
+
+
+        <!-- ============================================================
+             CALENDAR FILTER (as accessible button)
+             ============================================================ -->
+        <div
+            class="clip-wrapper"
+            id="calendarClipWrapper"
+            data-tooltip="Filter by Date"
+        >
+            <button
+                type="button"
+                class="clip-btn"
+                id="calendarClip"
+                aria-label="Filter diary entries by date"
+            >
+                <img
+                    src="../Final-Assets/btn-calendar-clip.png"
+                    alt=""
+                    class="clip"
+                >
+            </button>
+
+            <input
+                type="text"
+                id="hiddenDatePicker"
+                class="sr-only-picker"
+                aria-label="Choose a date to filter diary entries"
+            >
+        </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         LEFT ARROW / BACK BUTTON (as accessible button)
+         ============================================================ -->
+    <div class="arrow-buttons">
+        <button
+            type="button"
+            class="arrow-btn-wrapper"
+            id="btnLeft"
+            aria-label="Go back to home"
+        >
+            <img
+                src="../Final-Assets/btn-left-arrow.png"
+                alt=""
+                class="arrow-btn"
+            >
+        </button>
+    </div>
+
+    <script src="../js/audio.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="../js/capys-diary.js"></script>
+    <script src="../js/confirm.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapyDiary | Login</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+    <!-- ============================================================
+            BACKGROUND VIDEOS
+         ============================================================ -->
+
+    <video class="bg-video" id="bgVideoDesktop" autoplay muted loop playsinline>
+        <source src="../Final-Assets/CapyDiary-landing-page-animation.mp4" type="video/mp4">
+    </video>
+
+    <video class="bg-video" id="bgVideoMobile" autoplay muted loop playsinline>
+        <source src="../Final-Assets/CapyDiary-landing-page-mobile-bg.mp4" type="video/mp4">
+    </video>
+
+
+    <!-- ============================================================
+            LOGIN CARD
+        ============================================================ -->
+    <main class="login-wrapper">
+        <section class="login-card" aria-labelledby="loginTitle">
+            <header class="login-header">
+                <img src="../Final-Assets/capydiary-logo.png" alt="CapyDiary" class="login-logo">
+                <h1 id="loginTitle">Welcome back!</h1>
+                <p class="subtitle">Your capy is ready to hear about your day.</p>
+            </header>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="username">Username or email</label>
+                    <input
+                        type="text"
+                        id="username"
+                        maxlength="254"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <div class="password-label-row">
+                        <label for="password">Password</label>
+                        <a href="#" class="forgot-link" id="forgotPassword">Forgot password?</a>
+                    </div>
+
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" id="togglePassword" class="show-password" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <p id="loginMessage" class="login-message" aria-live="polite"></p>
+                <button type="submit" class="login-btn">Log in</button>
+            </form>
+
+
+
+     <!-- ============================================================
+            TERMS AND CONDITIONS + FAQ LINK + SIGNUP LINK
+        ============================================================ -->
+            <p class="signup-text">New to CapyDiary? <a href="#" id="signupLink">Create an account</a></p>
+            <p class="faq-text"><a href="../html/faq.html">Need help? View FAQ</a></p>
+        </section>
+    </main>
+
+    <!-- ============================================================
+     FORGOT PASSWORD MODAL
+     ============================================================ -->
+    <div class="forgot-overlay" id="forgotModal" hidden>
+        <div class="forgot-card" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+
+            <h2 class="forgot-title" id="forgotTitle">Reset Password</h2>
+
+            <!-- ---------- STEP 1: EMAIL ---------- -->
+            <div class="forgot-step" id="forgotStep1">
+                <p class="forgot-desc">Enter the email linked to your account. We'll send you a 6-digit code.</p>
+
+                <label for="forgotEmail" class="forgot-label">Email</label>
+                <input
+                    type="email"
+                    id="forgotEmail"
+                    class="forgot-input"
+                    placeholder="you@example.com"
+                    maxlength="254"
+                    autocomplete="email"
+                >
+
+                <p class="forgot-message" id="forgotMessage1" aria-live="polite"></p>
+
+                <div class="forgot-actions">
+                    <button type="button" id="forgotCancel1" class="forgot-btn forgot-btn-cancel">
+                        Cancel
+                    </button>
+                    <button type="button" id="forgotSendCode" class="forgot-btn forgot-btn-primary">
+                        Send Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- ---------- STEP 2: CODE + NEW PASSWORD ---------- -->
+            <div class="forgot-step" id="forgotStep2" hidden>
+                <p class="forgot-desc">Enter the code sent to you (check server console for demo / email for production) and choose a new password.</p>
+
+                <label for="forgotCode" class="forgot-label">6-digit code</label>
+                <input
+                    type="text"
+                    id="forgotCode"
+                    class="forgot-input"
+                    placeholder="123456"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                >
+
+                <label for="forgotNewPassword" class="forgot-label">New password</label>
+                <input
+                    type="password"
+                    id="forgotNewPassword"
+                    class="forgot-input"
+                    placeholder="At least 8 characters"
+                    maxlength="128"
+                    autocomplete="new-password"
+                >
+
+                <div class="password-strength" id="forgotStrength">
+                    <div class="password-strength-bar">
+                        <div class="password-strength-fill"></div>
+                    </div>
+                    <p class="password-strength-label"></p>
+                </div>
+
+                <p class="forgot-message" id="forgotMessage2" aria-live="polite"></p>
+
+                <div class="forgot-actions">
+                    <button type="button" id="forgotBack" class="forgot-btn forgot-btn-cancel">
+                        Back
+                    </button>
+                    <button type="button" id="forgotReset" class="forgot-btn forgot-btn-primary">
+                        Reset Password
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="..//js/login.js"></script>
+
+</body>
+</html>
